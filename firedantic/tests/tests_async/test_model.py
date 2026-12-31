@@ -1599,7 +1599,7 @@ async def test_update_city_in_transaction() -> None:
     assert c.population == 2
 
     t = get_async_transaction()
-    await decrement_population(transaction=t, city=c, decrement=5)
+    await decrement_population(t, city=c, decrement=5)
     assert c.population == 0
 
 
@@ -1663,7 +1663,7 @@ async def test_update_model_in_transaction() -> None:
     await p.save()
 
     t = get_async_transaction()
-    await update_in_transaction(t, p.id, name="Bar")
+    await update_in_transaction(t, p.require_document_id(), name="Bar")
     await p.reload()
     assert p.name == "Bar"
 

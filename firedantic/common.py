@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import Enum
-from typing import Any, Dict, List, Literal, NamedTuple, Optional, Tuple, Union
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple, Union
 
 import pydantic
 from google.cloud.firestore_v1._helpers import GeoPoint
@@ -27,7 +27,8 @@ _NATIVE_TYPES = (
     _NumericValue,
 )
 
-OrderDirection = Union[Literal["ASCENDING"], Literal["DESCENDING"]]
+# Query.ASCENDING / Query.DESCENDING are typed as str in google-cloud-firestore.
+OrderDirection = str
 
 IndexField = NamedTuple("IndexField", [("name", str), ("order", OrderDirection)])
 
