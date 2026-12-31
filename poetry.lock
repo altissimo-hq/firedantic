@@ -803,14 +803,14 @@ files = [
 
 [[package]]
 name = "invoke"
-version = "2.2.1"
+version = "3.0.4"
 description = "Pythonic task execution"
 optional = false
-python-versions = ">=3.6"
+python-versions = ">=3.9"
 groups = ["dev"]
 files = [
-    {file = "invoke-2.2.1-py3-none-any.whl", hash = "sha256:2413bc441b376e5cd3f55bb5d364f973ad8bdd7bf87e53c79de3c11bf3feecc8"},
-    {file = "invoke-2.2.1.tar.gz", hash = "sha256:515bf49b4a48932b79b024590348da22f39c4942dff991ad1fb8b8baea1be707"},
+    {file = "invoke-3.0.4-py3-none-any.whl", hash = "sha256:cc0ccc3e4a49f14532a0ae27a37ce0fbfdf0589e6e4124c525b154e7fbd4b6ce"},
+    {file = "invoke-3.0.4.tar.gz", hash = "sha256:069f7a26d84a1a269979158ed8af142bb57b2ac506e4c07ca9ee6b63bac40206"},
 ]
 
 [[package]]
@@ -1714,4 +1714,4 @@ watchmedo = ["PyYAML (>=3.10)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "31617cb51daead4250e5170a1853c15eee5b629eb896634fa59c8ff81c4fa579"
+content-hash = "869aee6938dca0399f8d183e84759660eef9694fc4e2e243a858947e0a8c7e9e"
