@@ -1599,7 +1599,7 @@ def test_update_city_in_transaction() -> None:
     assert c.population == 2
 
     t = get_transaction()
-    decrement_population(transaction=t, city=c, decrement=5)
+    decrement_population(t, city=c, decrement=5)
     assert c.population == 0
 
 
@@ -1663,7 +1663,7 @@ def test_update_model_in_transaction() -> None:
     p.save()
 
     t = get_transaction()
-    update_in_transaction(t, p.id, name="Bar")
+    update_in_transaction(t, p.require_document_id(), name="Bar")
     p.reload()
     assert p.name == "Bar"
 

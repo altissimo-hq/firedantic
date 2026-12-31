@@ -59,9 +59,9 @@ configuration.add(prefix="app-", project="my-project")
 configuration.add(name="billing", prefix="billing-", project="billing-project")
 
 # get clients
-client = configuration.get_client()                  # sync client for "(default)"
-async_client = configuration.get_async_client()      # async client for "(default)"
-billing_client = configuration.get_client("billing") # sync client for "billing"
+client = configuration.get_client()  # sync client for "(default)"
+async_client = configuration.get_async_client()  # async client for "(default)"
+billing_client = configuration.get_client("billing")  # sync client for "billing"
 ```
 
 Notes:
@@ -89,8 +89,7 @@ from google.cloud.firestore import Client
 # Firestore emulator must be running if using locally.
 if environ.get("FIRESTORE_EMULATOR_HOST"):
     client = Client(
-        project="firedantic-test",
-        credentials=Mock(spec=google.auth.credentials.Credentials)
+        project="firedantic-test", credentials=Mock(spec=google.auth.credentials.Credentials)
     )
 else:
     client = Client()
@@ -118,6 +117,7 @@ classes that extend Firedantic’s sync Model or async AsyncModel:
 from pydantic import BaseModel
 from firedantic import Model
 
+
 class Owner(BaseModel):
     first_name: str
     last_name: str
@@ -127,6 +127,7 @@ class Company(Model):
     __collection__ = "companies"
     company_id: str
     owner: Owner
+
 
 # Now you can use the model to save it to Firestore
 owner = Owner(first_name="John", last_name="Doe")
@@ -151,6 +152,7 @@ from firedantic import Model
 import firedantic.operators as op
 from google.cloud.firestore import Query
 
+
 class Product(Model):
     __collection__ = "products"
     product_id: str
@@ -162,8 +164,8 @@ Product.find({"product_id": "abc-123"})
 Product.find({"stock": {">=": 3}})
 # or
 Product.find({"stock": {op.GTE: 3}})
-Product.find({"stock": {">=": 1}}, order_by=[('unit_value', Query.ASCENDING)], limit=25, offset=50)
-Product.find(order_by=[('unit_value', Query.ASCENDING), ('stock', Query.DESCENDING)], limit=2)
+Product.find({"stock": {">=": 1}}, order_by=[("unit_value", Query.ASCENDING)], limit=25, offset=50)
+Product.find(order_by=[("unit_value", Query.ASCENDING), ("stock", Query.DESCENDING)], limit=2)
 
 # OR filters take a list of filter dicts, and nest with op.AND
 Product.find({op.OR: [{"stock": 0}, {"unit_value": {op.GTE: 100}}]})
@@ -324,6 +326,7 @@ on a field decides how it's stored, since it runs before the conversion:
 from datetime import date, datetime, timezone
 from pydantic import field_serializer
 
+
 class Event(Model):
     __collection__ = "events"
     day: date
@@ -348,6 +351,7 @@ class Person(AsyncModel):
     __collection__ = "persons"
     name: str
 
+
 async def main():
     alice = Person(name="Alice")
     await alice.save()
@@ -365,6 +369,7 @@ async def main():
     await alice.delete()
     await bob.delete()
 
+
 if __name__ == "__main__":
     asyncio.run(main())
 ```
@@ -381,6 +386,7 @@ reference to using the `model_for()` method.
 from typing import Optional, Type
 from firedantic import AsyncModel, AsyncSubCollection, AsyncSubModel, ModelNotFoundError
 
+
 class UserStats(AsyncSubModel):
     id: Optional[str] = None
     purchases: int = 0
@@ -389,9 +395,11 @@ class UserStats(AsyncSubModel):
         # Can use any properties of the "parent" model
         __collection_tpl__ = "users/{id}/stats"
 
+
 class User(AsyncModel):
     __collection__ = "users"
     name: str
+
 
 async def get_user_purchases(user_id: str, period: str = "2021") -> int:
     user = await User.get_by_id(user_id)
@@ -401,7 +409,6 @@ async def get_user_purchases(user_id: str, period: str = "2021") -> int:
     except ModelNotFoundError:
         stats = stats_model()
     return stats.purchases
-
 ```
 
 Firestore doesn't delete subcollections when their parent document is deleted, and the
@@ -441,9 +448,11 @@ filter. If the field doesn't exist or has no default, defining the model raises 
 from typing import Literal, Optional
 from firedantic import AsyncModel, AsyncSubCollection, AsyncSubModel
 
+
 class Animal(AsyncModel):
     __collection__ = "animals"
     name: str
+
 
 class AnimalSurvey(AsyncSubModel):
     __discriminator__ = "kind"
@@ -454,6 +463,7 @@ class AnimalSurvey(AsyncSubModel):
 
     class Collection(AsyncSubCollection):
         __collection_tpl__ = "animals/{id}/surveys"
+
 
 async def close_open_surveys() -> None:
     # Open surveys of every animal
@@ -584,6 +594,7 @@ scope. Declare those with `__field_indexes__`:
 ```python
 from firedantic import AsyncSubModel, collection_group_field_index
 
+
 class Participation(AsyncSubModel):
     __field_indexes__ = [
         collection_group_field_index("person_id"),  # ascending and descending
@@ -664,6 +675,7 @@ from firedantic import (
 )
 from firedantic.configurations import configuration
 
+
 class ExpiringModel(Model):
     __collection__ = "expiringModel"
     __ttl_field__ = "expire"
@@ -674,6 +686,7 @@ class ExpiringModel(Model):
 
     expire: datetime
     content: str
+
 
 def main():
     configuration.add(
@@ -686,6 +699,7 @@ def main():
     set_up_composite_indexes_and_ttl_policies(
         models=get_all_subclasses(Model),
     )
+
 
 if __name__ == "__main__":
     main()
@@ -707,6 +721,7 @@ from firedantic import (
 )
 from firedantic.configurations import configuration
 
+
 class ExpiringModel(AsyncModel):
     __collection__ = "expiringModel"
     __ttl_field__ = "expire"
@@ -718,6 +733,7 @@ class ExpiringModel(AsyncModel):
     expire: datetime
     content: str
 
+
 async def main():
     configuration.add(
         project="my-project",
@@ -727,6 +743,7 @@ async def main():
     await async_set_up_composite_indexes_and_ttl_policies(
         models=get_all_subclasses(AsyncModel),
     )
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -808,6 +825,7 @@ def main():
         client=FirestoreAdminClient(),
     )
 
+
 if __name__ == "__main__":
     main()
 ```
@@ -849,6 +867,7 @@ async def main():
         models=get_all_subclasses(AsyncModel),
         client=FirestoreAdminAsyncClient(),
     )
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -983,9 +1002,7 @@ class City(Model):
 
 def main():
     @transactional
-    def decrement_population(
-        transaction: Transaction, city: City, decrement: int = 1
-    ):
+    def decrement_population(transaction: Transaction, city: City, decrement: int = 1):
         city.reload(transaction=transaction)
         city.population = max(0, city.population - decrement)
         city.save(transaction=transaction)
@@ -1059,9 +1076,7 @@ class City(AsyncModel):
 
 async def main():
     @async_transactional
-    async def decrement_population(
-        transaction: AsyncTransaction, city: City, decrement: int = 1
-    ):
+    async def decrement_population(transaction: AsyncTransaction, city: City, decrement: int = 1):
         await city.reload(transaction=transaction)
         city.population = max(0, city.population - decrement)
         await city.save(transaction=transaction)
@@ -1121,9 +1136,7 @@ class City(Model):
 
 def main():
     @transactional
-    def decrement_population(
-        transaction: Transaction, city: City, decrement: int = 1
-    ):
+    def decrement_population(transaction: Transaction, city: City, decrement: int = 1):
         city.reload(transaction=transaction)
         city.population = max(0, city.population - decrement)
         city.save(transaction=transaction)
