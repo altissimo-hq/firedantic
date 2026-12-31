@@ -7,6 +7,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-31
+
+### Fixed
+
+- Widened `OrderDirection` to `str` so `order_by` and `IndexField` type-check cleanly
+  with `google-cloud-firestore >= 2.34`, which types `Query.ASCENDING` and
+  `Query.DESCENDING` as `str`. (#65)
+
 ## [0.23.0] - 2026-10-26
 
 ### Removed
@@ -582,7 +590,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Update README.md
 - Update .gitignore
 
-[unreleased]: https://github.com/altissimo-hq/firedantic/compare/0.23.0...HEAD
+[unreleased]: https://github.com/altissimo-hq/firedantic/compare/0.23.1...HEAD
+[0.23.1]: https://github.com/altissimo-hq/firedantic/compare/0.23.0...0.23.1
 [0.23.0]: https://github.com/altissimo-hq/firedantic/compare/0.22.4...0.23.0
 [0.22.4]: https://github.com/altissimo-hq/firedantic/compare/0.22.3...0.22.4
 [0.22.3]: https://github.com/altissimo-hq/firedantic/compare/0.22.2...0.22.3
