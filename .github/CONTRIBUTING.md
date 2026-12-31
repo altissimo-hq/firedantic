@@ -21,8 +21,8 @@ Violations may result in removal from the project and/or reporting.
 2. **Code style & formatting:** We aim for consistent code style throughout the project.
 
    - Please run any automated formatting tools included in this repository (e.g.,
-     `pre-commit`, `prettier`, `ruff`, `go fmt`). Check the `.editorconfig` or build
-     scripts for details.
+     `pre-commit`, `prettier`, `ruff`). Check the `.editorconfig` or build scripts for
+     details.
    - Try to follow existing coding conventions within the codebase.
 
 3. **Submit a pull request:** When you're ready to contribute:
