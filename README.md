@@ -1229,7 +1229,7 @@ with 'client' text across both directories.
 - Ensure firestore emulator is running in another terminal window:
   - `./start_emulator.sh`
 
-#### Files and purpose (replace placeholders with real filenames)
+#### Files and purpose
 
 - `integration_tests/configure_firestore_db_clients.py` — Purpose: shows how to create
   and connect to various db clients.
